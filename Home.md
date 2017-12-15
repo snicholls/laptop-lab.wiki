@@ -1,4 +1,5 @@
-Step 1 - Configure libvirt dnsmasq for "default" so that it is authoritative for example.com.  The interesting part is below the mac address: a local domain is defined and marked as localOnly. That domain will be the authoritative domain for the relevant VMs, and libvirt will configure dnsmasq to act as a resolver for that domain. The localOnly attribute makes sure that DNS requests regarding that domain will never be forwarded upstream. This is important to avoid loop holes.
+# Step 1 - Configure Host libvirt DNS server
+Configure libvirt dnsmasq for "default" so that it is authoritative for example.com.  The interesting part is below the mac address: a local domain is defined and marked as localOnly. That domain will be the authoritative domain for the relevant VMs, and libvirt will configure dnsmasq to act as a resolver for that domain. The localOnly attribute makes sure that DNS requests regarding that domain will never be forwarded upstream. This is important to avoid loop holes.
 
 ```
 $ sudo virsh net-dumpxml default
@@ -20,18 +21,13 @@ $ sudo virsh net-dumpxml default
   </ip>
 </network>
 ```
-
-
-
-
-Step 2 - Configure hostname and domain name on the VM guest:
+# Step 2 - Configure hostname and domain name on the VM guest:
 ```
 $ sudo hostnamectl set-hostname neon.qxyz.de
 ```
 There is no need to enter the host name anywhere else: the command above takes care of that. And the default configuration of DHCP clients of recent Linux releases sends this hostname together with the DHCP request – dnsmasq picks the host name automatically  up if the domain matches.
 
-Step 3 - Configure Networkmanager on host to resolve the lab domain
-
+# Step 3 - Configure Networkmanager on host to resolve the lab domain
 The last missing piece is the configuration of the actual KVM/libvirt host, so that the local domain, here qxyz.de, is properly resolved. Adding another name server to /etc/resolv.conf might work for a workstation with a fixed network connection, but certainly does not work for laptops which have changing network connections and DNS servers all the time. In such cases, the NetworkManager is often used anyway so we take advantage of its capabilities.
 
 First of all, NetworkManager needs to start its own version of dnsmasq. That can be achieved with a simple configuration option:
