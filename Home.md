@@ -12,7 +12,7 @@ $ sudo virsh net-dumpxml default
     </nat>
   </forward>
   <bridge name='virbr0' stp='on' delay='0'/>
-  <mac address='52:54:00:fa:cb:e5'/>
+  <mac address='52:54:00:66:9f:0f'/>
   <domain name='example.com' localOnly='yes'/>
   <ip address='192.168.122.1' netmask='255.255.255.0'>
     <dhcp>
