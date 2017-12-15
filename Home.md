@@ -53,3 +53,5 @@ As a side node: if the attribute localOnly would not have been set in the libvir
 ```
 dnsmasq[15426]: Maximum number of concurrent DNS queries reached (max: 150)
 ```
+# Step 3 - Configure subnet and DNS domain for Active Directory
+# Step 4 - Install and setup Active Directory server
