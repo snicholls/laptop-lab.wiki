@@ -54,4 +54,9 @@ As a side node: if the attribute localOnly would not have been set in the libvir
 dnsmasq[15426]: Maximum number of concurrent DNS queries reached (max: 150)
 ```
 # Step 3 - Configure subnet and DNS domain for Active Directory
+Active Directory is based on the DNS system, and the Active Directory Domain Controllers are the authoritative DNS servers for the Active Directory domain. One of the best practice is to choose a dedicated domain name for the Active Directory (so "company.com" is not the best as I think you are using for your web public presence). A 3rd level domain name would be OK (for example "ad.company.com").
+
+Looks like the Active Directory domain name is totally unrelated to DNS domain name, although they are often the same.  ds.ad.example.com (which is in the ad.example.com domain) could be the AD server for every host in our environment.
+
+
 # Step 4 - Install and setup Active Directory server
