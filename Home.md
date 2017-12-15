@@ -1,4 +1,4 @@
-First of all, libvirt needs to be configured. Given that the network “default” is assigned to the relevant VMs, the configuration should look like this:
+Step 1 - Configure libvirt dnsmasq for "default" so that it is authoritative for example.com.  The interesting part is below the mac address: a local domain is defined and marked as localOnly. That domain will be the authoritative domain for the relevant VMs, and libvirt will configure dnsmasq to act as a resolver for that domain. The localOnly attribute makes sure that DNS requests regarding that domain will never be forwarded upstream. This is important to avoid loop holes.
 
 ```
 $ sudo virsh net-dumpxml default
@@ -12,7 +12,7 @@ $ sudo virsh net-dumpxml default
   </forward>
   <bridge name='virbr0' stp='on' delay='0'/>
   <mac address='52:54:00:fa:cb:e5'/>
-  <domain name='qxyz.de' localOnly='yes'/>
+  <domain name='example.com' localOnly='yes'/>
   <ip address='192.168.122.1' netmask='255.255.255.0'>
     <dhcp>
       <range start='192.168.122.128' end='192.168.122.254'/>
@@ -21,7 +21,7 @@ $ sudo virsh net-dumpxml default
 </network>
 ```
 
-The interesting part is below the mac address: a local domain is defined and marked as localOnly. That domain will be the authoritative domain for the relevant VMs, and libvirt will configure dnsmasq to act as a resolver for that domain. The attribute makes sure that DNS requests regarding that domain will never be forwarded upstream. This is important to avoid loop holes.
+
 
 
 Step 2 - Configure hostname and domain name on the VM guest:
